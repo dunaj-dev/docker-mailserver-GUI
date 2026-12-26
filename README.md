@@ -103,7 +103,10 @@ docker pull ghcr.io/dunaj-dev/docker-mailserver-gui:manual
 
 The workflow also publishes on pushes to `master` and version tags; `latest` tracks the default branch. GHCR packages
 may be private by default, in which case authenticate with GitHub Packages or change the package visibility in GitHub
-settings before pulling.
+settings before pulling. If publishing fails with `permission_denied: read_package`, open the package's **Settings** →
+**Manage Actions access** and grant this repository **Write** access; the workflow already requests the
+`packages: write`
+token permission.
 
 ### Option 1: Using the pre-built image from Docker Hub (Recommended)
 
