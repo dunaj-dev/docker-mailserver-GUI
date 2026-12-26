@@ -1,21 +1,23 @@
 # Docker Mailserver GUI
+
 [![Docker Pulls](https://img.shields.io/docker/pulls/dunajdev/docker-mailserver-gui)](https://hub.docker.com/r/dunajdev/docker-mailserver-gui)
 
-A graphical user interface for managing [Docker Mailserver](https://github.com/docker-mailserver/docker-mailserver). The application allows easy management of email accounts, aliases, and monitoring of server status.
+A graphical user interface for managing [Docker Mailserver](https://github.com/docker-mailserver/docker-mailserver). The
+application manages email accounts and aliases, provides DKIM domain onboarding, and monitors server status.
 
 ## Features
 
-- 📊 Dashboard with server status information
+- 📊 Dashboard with server status and resource monitoring
 - 👤 Email account management (add, delete)
 - ↔️ Email alias management
-- 🔧 Docker Mailserver connection configuration
-- 🌐 Multilingual support (English, Polish)
+- 🌐 Domain onboarding with DKIM key generation and DNS guidance
+- 🌐 Multilingual support (English, Polish, German)
 
 ## Requirements
 
-- Node.js (v16+)
+- Node.js 24 LTS (for local development)
 - npm
-- Docker Mailserver (installed and configured)
+- Docker Mailserver v16–v18.1.0 (cross-version DKIM record-layout support)
 
 ## Project Structure
 
@@ -37,8 +39,14 @@ Configure the `.env` file with the appropriate environment variables:
 
 ```
 PORT=3001
-SETUP_SCRIPT=/path/to/docker-mailserver/setup.sh
+DOCKER_CONTAINER=mailserver
+ADMIN_USER=admin
+ADMIN_PASS=replace-with-a-long-random-password
 ```
+
+`ADMIN_USER` and `ADMIN_PASS` are required. The backend protects every route with HTTP Basic authentication and fails
+closed if either value is missing. The web UI keeps the login for the current browser tab; use HTTPS, including when TLS
+is terminated by a reverse proxy.
 
 ### Frontend
 
@@ -67,10 +75,8 @@ After running both parts, the application will be available at http://localhost:
 
 ## Configuration
 
-After the first launch, go to the "Settings" tab and configure:
-
-1. Path to the `setup.sh` script from Docker Mailserver
-2. Docker Mailserver container name
+Set `DOCKER_CONTAINER` to the name of the running Docker Mailserver container before starting the backend. The Settings
+page explains this deployment-time configuration; it is not editable from the web UI.
 
 ## Language Support
 
@@ -78,6 +84,7 @@ The application supports multiple languages:
 
 - English
 - Polish
+- German
 
 Languages can be switched using the language selector in the top navigation bar.
 
@@ -85,13 +92,31 @@ Languages can be switched using the language selector in the top navigation bar.
 
 There are two ways to deploy using Docker:
 
+### Testing the private registry image
+
+Add `REGISTRY_USER` and `REGISTRY_PASS` as Actions secrets, then run the **Publish image to private registry** workflow
+from the GitHub Actions tab using **Run workflow**. Manual runs publish a `manual` tag. Authenticate to the registry and
+pull the image with:
+
+```bash
+docker login registry.lfdev.eu
+docker pull registry.lfdev.eu/docker-mailserver-gui:manual
+```
+
+The workflow also publishes on pushes to `master` and version tags; `latest` tracks the default branch. The registry
+must
+be reachable by GitHub-hosted runners over HTTPS, and the credentials must have permission to push to
+`registry.lfdev.eu/docker-mailserver-gui`.
+
 ### Option 1: Using the pre-built image from Docker Hub (Recommended)
+
+Create a `.env` file from `.env.example` and replace the sample password before running the container.
 
 ```bash
 docker run -d \
   --name mailserver-gui \
   -p 80:80 \
-  -e DOCKER_CONTAINER=mailserver \
+  --env-file .env \
   -v /var/run/docker.sock:/var/run/docker.sock:ro \
   dunajdev/docker-mailserver-gui:latest
 ```
@@ -101,8 +126,9 @@ docker run -d \
 ### Option 2: Building locally with Docker Compose
 
 ```bash
+# Copy .env.example to .env and set a unique ADMIN_USER and strong ADMIN_PASS.
 # Build and start the container
-docker-compose up -d
+docker compose up -d
 ```
 
 The application will be available at http://localhost
@@ -110,44 +136,42 @@ The application will be available at http://localhost
 ### Environment Variables
 
 - `DOCKER_CONTAINER`: Name of your docker-mailserver container (required)
+- `ADMIN_USER`: Required administrator username
+- `ADMIN_PASS`: Required administrator password
 - `PORT`: Internal port for the Node.js server (defaults to 3001)
 - `NODE_ENV`: Node.js environment (defaults to production)
+
+## Domain onboarding and DMS upgrades
+
+The Domains page creates a DKIM key with DMS's `setup config dkim domain` command and displays the public DNS TXT data.
+It does not create DNS records or register domains for mail delivery: configure accounts/aliases (or LDAP) and MX, SPF,
+DKIM, and DMARC records separately. Existing keys are shown rather than rotated.
+
+The DKIM record reader supports the OpenDKIM and Rspamd layouts used by DMS v16 through v18.1.0. DMS v16 changed the
+base system to Debian 13 and Dovecot 2.4; v18 made Rspamd the default. Review
+the [upstream upgrade notes](https://github.com/docker-mailserver/docker-mailserver/releases) before upgrading,
+especially if you use custom config or legacy OpenDKIM keys. The GUI does not migrate keys or change DMS's anti-spam
+configuration.
+
+## Security
+
+The UI uses HTTP Basic authentication configured with `ADMIN_USER` and `ADMIN_PASS`. Use HTTPS because Basic credentials
+are encoded, not encrypted, and restrict access to the UI and Docker socket. Mounting the Docker socket as read-only
+does not restrict Docker API operations to read-only access.
 
 ### Docker Features
 
 - Single container with both frontend and backend
-- Nginx serves the React frontend and proxies API requests 
+- Nginx serves the React frontend and proxies API requests
 - Communication with docker-mailserver via Docker API
 - No need for shared networks between containers
 - Only the Docker socket needs to be mounted
 - Minimal configuration (just set the container name)
 
 For detailed Docker setup instructions, please refer to:
+
 - [README.docker.md](README.docker.md) - Detailed Docker setup guide
 - [README.dockerhub.md](README.dockerhub.md) - Docker Hub specific information
-
-## Code Formatting
-
-This project uses [Prettier](https://prettier.io/) for consistent code formatting. Configuration is defined in the root `.prettierrc.json` file.
-
-### Automatic Formatting
-
-Formatting is automatically applied to staged files before each commit using [Husky](https://typicode.github.io/husky/) and [lint-staged](https://github.com/okonet/lint-staged). This ensures that all committed code adheres to the defined style guide.
-
-### Manual Formatting
-
-You can also manually format the code using the npm scripts available in both the `backend` and `frontend` directories:
-
-```bash
-# Navigate to the respective directory (backend or frontend)
-cd backend # or cd frontend
-
-# Format all relevant files
-npm run format
-
-# Check if all relevant files are formatted correctly
-npm run format:check
-```
 
 ## License
 

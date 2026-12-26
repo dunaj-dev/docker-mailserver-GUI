@@ -19,18 +19,18 @@ import RBTable from 'react-bootstrap/Table'; // Import react-bootstrap Table
  * @param {boolean|string} props.responsive Make table responsive ('sm', 'md', 'lg', 'xl', true)
  */
 const DataTable = ({
-  columns,
-  data,
-  keyExtractor,
-  loading = false,
-  emptyMessage = 'common.noData',
-  renderRow,
-  striped = true, // Default to striped
-  bordered = false,
-  hover = false,
-  responsive = true, // Default to responsive
-  ...rest // Pass other props to RBTable
-}) => {
+                     columns,
+                     data,
+                     keyExtractor,
+                     loading = false,
+                     emptyMessage = 'common.noData',
+                     renderRow,
+                     striped = true, // Default to striped
+                     bordered = false,
+                     hover = false,
+                     responsive = true, // Default to responsive
+                     ...rest // Pass other props to RBTable
+                   }) => {
   const { t } = useTranslation();
 
   if (loading) {
@@ -51,24 +51,24 @@ const DataTable = ({
       {...rest}
     >
       <thead>
-        <tr>
-          {columns.map((column) => (
-            <th key={column.key}>{t(column.label)}</th>
-          ))}
-        </tr>
+      <tr>
+        {columns.map((column) => (
+          <th key={column.key}>{t(column.label)}</th>
+        ))}
+      </tr>
       </thead>
       <tbody>
-        {renderRow
-          ? data.map((item, index) => renderRow(item, index))
-          : data.map((item) => (
-              <tr key={keyExtractor(item)}>
-                {columns.map((column) => (
-                  <td key={`${keyExtractor(item)}-${column.key}`}>
-                    {column.render ? column.render(item) : item[column.key]}
-                  </td>
-                ))}
-              </tr>
+      {renderRow
+        ? data.map((item, index) => renderRow(item, index))
+        : data.map((item) => (
+          <tr key={keyExtractor(item)}>
+            {columns.map((column) => (
+              <td key={`${keyExtractor(item)}-${column.key}`}>
+                {column.render ? column.render(item) : item[column.key]}
+              </td>
             ))}
+          </tr>
+        ))}
       </tbody>
     </RBTable>
   );

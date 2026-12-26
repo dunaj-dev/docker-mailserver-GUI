@@ -1,20 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  getAccounts,
-  addAccount,
-  deleteAccount,
-  updateAccountPassword,
-} from '../services/api';
-import {
-  AlertMessage,
-  Button,
-  Card,
-  DataTable,
-  FormField,
-  LoadingSpinner,
-} from '../components';
-import { useRef } from 'react';
+import { addAccount, deleteAccount, getAccounts, updateAccountPassword } from '../services/api';
+import { AlertMessage, Button, Card, DataTable, FormField } from '../components';
 import Row from 'react-bootstrap/Row'; // Import Row
 import Col from 'react-bootstrap/Col'; // Import Col
 import Modal from 'react-bootstrap/Modal'; // Import Modal
@@ -53,8 +40,8 @@ const Accounts = () => {
       const data = await getAccounts();
       setAccounts(data);
       setError(null);
-    } catch (err) {
-      console.error(t('api.errors.fetchAccounts'), err);
+    } catch {
+      console.error(t('api.errors.fetchAccounts'));
       setError('api.errors.fetchAccounts');
     } finally {
       setLoading(false);
@@ -118,8 +105,8 @@ const Accounts = () => {
         confirmPassword: '',
       });
       fetchAccounts(); // Refresh the accounts list
-    } catch (err) {
-      console.error(t('api.errors.addAccount'), err);
+    } catch {
+      console.error(t('api.errors.addAccount'));
       setError('api.errors.addAccount');
     }
   };
@@ -130,8 +117,8 @@ const Accounts = () => {
         await deleteAccount(email);
         setSuccessMessage('accounts.accountDeleted');
         fetchAccounts(); // Refresh the accounts list
-      } catch (err) {
-        console.error(t('api.errors.deleteAccount'), err);
+      } catch {
+        console.error(t('api.errors.deleteAccount'));
         setError('api.errors.deleteAccount');
       }
     }
@@ -202,12 +189,12 @@ const Accounts = () => {
     try {
       await updateAccountPassword(
         selectedAccount.email,
-        passwordFormData.newPassword
+        passwordFormData.newPassword,
       );
       setSuccessMessage('accounts.passwordUpdated');
       handleClosePasswordModal(); // Close the modal
-    } catch (err) {
-      console.error(t('api.errors.updatePassword'), err);
+    } catch {
+      console.error(t('api.errors.updatePassword'));
       setError('api.errors.updatePassword');
     }
   };

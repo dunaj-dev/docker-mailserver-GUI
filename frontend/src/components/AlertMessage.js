@@ -11,12 +11,12 @@ import RBAlert from 'react-bootstrap/Alert'; // Import react-bootstrap Alert
  * @param {function} props.onClose Optional close handler for dismissible alerts
  */
 const AlertMessage = ({
-  type = 'info',
-  message,
-  translate = true,
-  onClose,
-  ...rest
-}) => {
+                        type = 'info',
+                        message,
+                        translate = true,
+                        onClose,
+                        ...rest
+                      }) => {
   const { t } = useTranslation();
 
   if (!message) return null;

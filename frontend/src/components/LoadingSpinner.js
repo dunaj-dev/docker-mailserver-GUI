@@ -11,12 +11,12 @@ import RBSpinner from 'react-bootstrap/Spinner'; // Import react-bootstrap Spinn
  * @param {string} props.customText Custom text for screen readers (if not using translation)
  */
 const LoadingSpinner = ({
-  size,
-  variant = 'primary',
-  animation = 'border',
-  customText,
-  ...rest
-}) => {
+                          size,
+                          variant = 'primary',
+                          animation = 'border',
+                          customText,
+                          ...rest
+                        }) => {
   const { t } = useTranslation();
 
   return (

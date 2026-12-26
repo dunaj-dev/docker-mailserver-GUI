@@ -5,10 +5,23 @@
   "navbar": {
     "documentation": "Dokumentacja"
   },
+  "auth": {
+    "title": "Zaloguj się",
+    "username": "Nazwa administratora",
+    "password": "Hasło administratora",
+    "signIn": "Zaloguj się",
+    "signingIn": "Logowanie...",
+    "invalidCredentials": "Nieprawidłowa nazwa użytkownika lub hasło.",
+    "notConfigured": "Uwierzytelnianie nie jest skonfigurowane na serwerze. Ustaw ADMIN_USER i ADMIN_PASS.",
+    "serverError": "Nie można połączyć się z serwerem. Spróbuj ponownie.",
+    "loading": "Sprawdzanie uwierzytelnienia...",
+    "signOut": "Wyloguj się"
+  },
   "sidebar": {
     "dashboard": "Dashboard",
     "emailAccounts": "Konta Email",
     "aliases": "Aliasy",
+    "domains": "Domeny",
     "settings": "Ustawienia"
   },
   "dashboard": {
@@ -76,6 +89,32 @@
     "cannotDeleteAlias": "Nie można usunąć aliasu. Spróbuj ponownie.",
     "confirmDelete": "Czy na pewno chcesz usunąć alias {{source}} => {{destination}}?"
   },
+  "domains": {
+    "title": "Domeny i DKIM",
+    "onboardTitle": "Konfiguracja domeny",
+    "existingTitle": "Znane domeny",
+    "domainLabel": "Domena pocztowa",
+    "domainPlaceholder": "example.com",
+    "domainHelp": "Wpisz domenę, której chcesz używać do poczty. Klucz DKIM zostanie utworzony, jeśli jeszcze nie istnieje.",
+    "createDkim": "Utwórz lub pokaż klucz DKIM",
+    "noDomains": "Nie znaleziono domen w kontach, aliasach ani istniejących kluczach DKIM.",
+    "onboardingInfo": "Ta funkcja tworzy lub wyświetla wyłącznie klucz podpisujący DKIM. Nie rejestruje domeny pocztowej w Docker Mailserver ani nie zmienia DNS. Utwórz konto lub alias dla domeny albo skonfiguruj ją w LDAP i ręcznie dodaj rekordy DNS.",
+    "keyCreated": "Utworzono klucz DKIM. Opublikuj poniższy rekord DNS, a następnie zrestartuj Docker Mailserver, aby zastosować klucz.",
+    "keyExists": "Klucz DKIM już istnieje. Poniżej pokazano aktualny rekord DNS; klucz nie został zmieniony.",
+    "cannotLoad": "Nie można załadować znanych domen. Sprawdź połączenie z Docker Mailserver.",
+    "domainRequired": "Wpisz nazwę domeny.",
+    "cannotCreate": "Nie można utworzyć ani odczytać klucza DKIM. Sprawdź dostępność narzędzia setup Docker Mailserver.",
+    "dkimRecordTitle": "Rekord DNS DKIM",
+    "dnsName": "Nazwa rekordu DNS",
+    "dkimRecordHelp": "Skopiuj publiczne dane do rekordu TXT u dostawcy DNS. Wynik OpenDKIM może zawierać składnię pliku strefy, więc dostosuj go do formatu dostawcy. Nigdy nie publikuj ani nie udostępniaj klucza prywatnego.",
+    "dnsChecklistTitle": "Lista konfiguracji DNS",
+    "dnsChecklistIntro": "DNS jest zarządzany poza Docker Mailserver. Skonfiguruj te rekordy u dostawcy DNS, używając wartości odpowiednich dla serwera i polityki poczty:",
+    "mxStep": "Ustaw rekord MX domeny na nazwę hosta serwera pocztowego i upewnij się, że host ma prawidłowy rekord A/AAAA.",
+    "spfStep": "Dodaj rekord TXT SPF autoryzujący wszystkie systemy wysyłające pocztę w tej domenie.",
+    "dkimStep": "Dodaj powyższy rekord TXT DKIM pod wyświetloną nazwą.",
+    "dmarcStep": "Po sprawdzeniu zgodności SPF i DKIM dodaj rekord TXT DMARC pod _dmarc; wybierz politykę odpowiednią dla wdrożenia.",
+    "restartNotice": "Po wygenerowaniu nowego klucza zrestartuj kontener Docker Mailserver, zanim zaczniesz polegać na podpisywaniu DKIM."
+  },
   "settings": {
     "title": "Ustawienia",
     "configuration": "Konfiguracja Docker Mailserver",
@@ -90,10 +129,12 @@
     "saveError": "Nie można zapisać ustawień. Spróbuj ponownie.",
     "cannotSaveSettings": "Nie można zapisać ustawień. Spróbuj ponownie.",
     "configTitle": "Konfiguracja Docker Mailserver",
+    "environmentInfo": "Docelowy serwer pocztowy wybiera się podczas wdrażania. Ustaw DOCKER_CONTAINER na nazwę działającego kontenera Docker Mailserver, a następnie odtwórz kontener GUI, aby zastosować zmiany.",
+    "socketWarning": "Wbudowane uwierzytelnianie administratora jest włączone, ale ten interfejs może zarządzać Docker Mailserver przez gniazdo Docker. Używaj HTTPS i nie udostępniaj go niezaufanym sieciom; montowanie gniazda tylko do odczytu nie ogranicza operacji API Docker do odczytu.",
     "setupPathHelp": "Pełna ścieżka do skryptu setup.sh w instalacji docker-mailserver.",
     "containerNameHelp": "Nazwa kontenera Docker, w którym uruchomiony jest Docker Mailserver.",
     "aboutTitle": "O Docker Mailserver GUI",
-    "aboutDescription": "Docker Mailserver GUI to interfejs graficzny do zarządzania serwerem pocztowym Docker Mailserver. Aplikacja umożliwia łatwe zarządzanie kontami email, aliasami oraz monitorowanie statusu serwera.",
+    "aboutDescription": "Docker Mailserver GUI to interfejs do zarządzania kontami i aliasami, konfiguracji DKIM dla domen oraz monitorowania statusu serwera.",
     "version": "Wersja",
     "githubLink": "Zobacz na GitHub"
   },
@@ -111,6 +152,8 @@
       "deleteAccount": "Błąd podczas usuwania konta",
       "updatePassword": "Błąd podczas aktualizacji hasła",
       "fetchAliases": "Błąd podczas pobierania aliasów",
+      "fetchDomains": "Błąd podczas pobierania domen",
+      "onboardDomain": "Błąd podczas konfiguracji domeny",
       "addAlias": "Błąd podczas dodawania aliasu",
       "deleteAlias": "Błąd podczas usuwania aliasu"
     }
@@ -118,6 +161,7 @@
   "language": {
     "select": "Wybierz Język",
     "en": "Angielski",
-    "pl": "Polski"
+    "pl": "Polski",
+    "de": "Niemiecki"
   }
 }

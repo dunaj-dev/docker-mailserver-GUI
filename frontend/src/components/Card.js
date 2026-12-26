@@ -12,13 +12,13 @@ import RBCard from 'react-bootstrap/Card'; // Import react-bootstrap Card
  * @param {React.ReactNode} props.headerContent Custom content for the header
  */
 const Card = ({
-  title,
-  children,
-  className = '',
-  noPadding = false,
-  headerContent,
-  ...rest
-}) => {
+                title,
+                children,
+                className = '',
+                noPadding = false,
+                headerContent,
+                ...rest
+              }) => {
   const { t } = useTranslation();
   const bodyClassName = noPadding ? 'p-0' : '';
 

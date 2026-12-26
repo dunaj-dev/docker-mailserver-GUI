@@ -1,20 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  getAliases,
-  addAlias,
-  deleteAlias,
-  getAccounts,
-} from '../services/api';
-import {
-  AlertMessage,
-  Button,
-  Card,
-  DataTable,
-  FormField,
-  LoadingSpinner,
-  SelectField,
-} from '../components';
+import { addAlias, deleteAlias, getAccounts, getAliases } from '../services/api';
+import { AlertMessage, Button, Card, DataTable, FormField, SelectField } from '../components';
 import Row from 'react-bootstrap/Row'; // Import Row
 import Col from 'react-bootstrap/Col'; // Import Col
 
@@ -45,8 +32,8 @@ const Aliases = () => {
       setAliases(aliasesData);
       setAccounts(accountsData);
       setError(null);
-    } catch (err) {
-      console.error(t('api.errors.fetchAliases'), err);
+    } catch {
+      console.error(t('api.errors.fetchAliases'));
       setError('api.errors.fetchAliases');
     } finally {
       setLoading(false);
@@ -105,8 +92,8 @@ const Aliases = () => {
         destination: '',
       });
       fetchData(); // Refresh the aliases list
-    } catch (err) {
-      console.error(t('api.errors.addAlias'), err);
+    } catch {
+      console.error(t('api.errors.addAlias'));
       setError('api.errors.addAlias');
     }
   };
@@ -117,8 +104,8 @@ const Aliases = () => {
         await deleteAlias(source, destination);
         setSuccessMessage('aliases.aliasDeleted');
         fetchData(); // Refresh the aliases list
-      } catch (err) {
-        console.error(t('api.errors.deleteAlias'), err);
+      } catch {
+        console.error(t('api.errors.deleteAlias'));
         setError('api.errors.deleteAlias');
       }
     }

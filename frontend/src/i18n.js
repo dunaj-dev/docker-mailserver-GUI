@@ -5,6 +5,7 @@ import LanguageDetector from 'i18next-browser-languagedetector';
 // Import translations
 import translationEN from './locales/en/translation.json';
 import translationPL from './locales/pl/translation.json';
+import translationDE from './locales/de/translation.json';
 
 const resources = {
   en: {
@@ -12,6 +13,9 @@ const resources = {
   },
   pl: {
     translation: translationPL,
+  },
+  de: {
+    translation: translationDE,
   },
 };
 
