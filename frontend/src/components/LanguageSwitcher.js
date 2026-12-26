@@ -5,6 +5,7 @@ import Dropdown from 'react-bootstrap/Dropdown'; // Import react-bootstrap Dropd
 const LanguageSwitcher = () => {
   const { t, i18n } = useTranslation();
   const [currentLang, setCurrentLang] = useState(i18n.language);
+  const languageCode = currentLang.split('-')[0];
 
   useEffect(() => {
     setCurrentLang(i18n.language);
@@ -25,21 +26,27 @@ const LanguageSwitcher = () => {
         style={{ height: '32px' }} // Keep the height if needed
       >
         <i className="bi bi-translate me-1"></i>
-        {currentLang === 'pl' ? 'PL' : 'EN'}
+        {languageCode.toUpperCase()}
       </Dropdown.Toggle>
 
       <Dropdown.Menu align="end">
         <Dropdown.Item
-          active={currentLang === 'en'}
+          active={languageCode === 'en'}
           onClick={() => changeLanguage('en')}
         >
           {t('language.en')}
         </Dropdown.Item>
         <Dropdown.Item
-          active={currentLang === 'pl'}
+          active={languageCode === 'pl'}
           onClick={() => changeLanguage('pl')}
         >
           {t('language.pl')}
+        </Dropdown.Item>
+        <Dropdown.Item
+          active={languageCode === 'de'}
+          onClick={() => changeLanguage('de')}
+        >
+          {t('language.de')}
         </Dropdown.Item>
       </Dropdown.Menu>
     </Dropdown>

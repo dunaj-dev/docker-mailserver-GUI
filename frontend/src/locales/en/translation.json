@@ -5,10 +5,23 @@
   "navbar": {
     "documentation": "Documentation"
   },
+  "auth": {
+    "title": "Sign in",
+    "username": "Admin username",
+    "password": "Admin password",
+    "signIn": "Sign in",
+    "signingIn": "Signing in...",
+    "invalidCredentials": "Invalid username or password.",
+    "notConfigured": "Authentication is not configured on the server. Set ADMIN_USER and ADMIN_PASS.",
+    "serverError": "Unable to connect to the server. Please try again.",
+    "loading": "Checking authentication...",
+    "signOut": "Sign out"
+  },
   "sidebar": {
     "dashboard": "Dashboard",
     "emailAccounts": "Email Accounts",
     "aliases": "Aliases",
+    "domains": "Domains",
     "settings": "Settings"
   },
   "dashboard": {
@@ -76,6 +89,32 @@
     "cannotDeleteAlias": "Unable to delete alias. Please try again.",
     "confirmDelete": "Are you sure you want to delete alias {{source}} => {{destination}}?"
   },
+  "domains": {
+    "title": "Domains & DKIM",
+    "onboardTitle": "Onboard a Domain",
+    "existingTitle": "Known Domains",
+    "domainLabel": "Mail Domain",
+    "domainPlaceholder": "example.com",
+    "domainHelp": "Enter the domain you plan to use for email. A DKIM key will be created if one does not already exist.",
+    "createDkim": "Create or Show DKIM Key",
+    "noDomains": "No domains were found in accounts, aliases, or existing DKIM keys.",
+    "onboardingInfo": "This creates or displays a DKIM signing key only. It does not register a mail domain in Docker Mailserver or change DNS. Create an account or alias for the domain, or configure it in your LDAP provider, and add the DNS records manually.",
+    "keyCreated": "DKIM key created. Publish the DNS record below, then restart Docker Mailserver to apply the key.",
+    "keyExists": "A DKIM key already exists. Its current DNS record is shown below; the key was not rotated.",
+    "cannotLoad": "Unable to load known domains. Check the Docker Mailserver connection.",
+    "domainRequired": "Enter a domain name.",
+    "cannotCreate": "Unable to create or read the DKIM key. Check that the Docker Mailserver setup CLI is available.",
+    "dkimRecordTitle": "DKIM DNS Record",
+    "dnsName": "DNS record name",
+    "dkimRecordHelp": "Copy the public record data into a TXT record at your DNS provider. OpenDKIM output may include zone-file syntax, so adapt it to your provider's format. Never publish or share the private key.",
+    "dnsChecklistTitle": "DNS Setup Checklist",
+    "dnsChecklistIntro": "DNS is managed outside Docker Mailserver. Configure these records with your DNS provider using values appropriate for your server and mail policy:",
+    "mxStep": "Point the domain's MX record to your mail server hostname and ensure that hostname has a valid A/AAAA record.",
+    "spfStep": "Add an SPF TXT record that authorizes every system allowed to send mail for this domain.",
+    "dkimStep": "Add the DKIM TXT record shown above at the displayed record name.",
+    "dmarcStep": "Add a DMARC TXT record at _dmarc after verifying SPF and DKIM alignment; choose a policy that matches your rollout.",
+    "restartNotice": "After generating a new key, restart the Docker Mailserver container before relying on DKIM signing."
+  },
   "settings": {
     "title": "Settings",
     "configuration": "Docker Mailserver Configuration",
@@ -93,10 +132,12 @@
     "saveSuccess": "Settings saved successfully!",
     "saveError": "Unable to save settings. Please try again.",
     "configTitle": "Docker Mailserver Configuration",
+    "environmentInfo": "The target mailserver is selected at deployment time. Set DOCKER_CONTAINER to the name of the running Docker Mailserver container, then recreate the GUI container to apply changes.",
+    "socketWarning": "Built-in administrator authentication is enabled, but this UI can manage Docker Mailserver through the Docker socket. Use HTTPS and do not expose it to untrusted networks; a read-only socket mount does not make Docker API operations read-only.",
     "setupPathHelp": "Full path to the setup.sh script in your docker-mailserver installation.",
     "containerNameHelp": "Name of the Docker container running Docker Mailserver.",
     "aboutTitle": "About Docker Mailserver GUI",
-    "aboutDescription": "Docker Mailserver GUI is a graphical interface for managing your Docker Mailserver. The application allows easy management of email accounts, aliases, and monitoring server status.",
+    "aboutDescription": "Docker Mailserver GUI is a graphical interface for managing email accounts and aliases, onboarding domains with DKIM, and monitoring server status.",
     "githubLink": "View on GitHub"
   },
   "common": {
@@ -113,6 +154,8 @@
       "deleteAccount": "Error deleting account",
       "updatePassword": "Error updating password",
       "fetchAliases": "Error fetching aliases",
+      "fetchDomains": "Error fetching domains",
+      "onboardDomain": "Error onboarding domain",
       "addAlias": "Error adding alias",
       "deleteAlias": "Error deleting alias"
     }
@@ -120,6 +163,7 @@
   "language": {
     "select": "Select Language",
     "en": "English",
-    "pl": "Polish"
+    "pl": "Polish",
+    "de": "German"
   }
 }

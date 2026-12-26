@@ -53,8 +53,8 @@ const Accounts = () => {
       const data = await getAccounts();
       setAccounts(data);
       setError(null);
-    } catch (err) {
-      console.error(t('api.errors.fetchAccounts'), err);
+    } catch {
+      console.error(t('api.errors.fetchAccounts'));
       setError('api.errors.fetchAccounts');
     } finally {
       setLoading(false);
@@ -118,8 +118,8 @@ const Accounts = () => {
         confirmPassword: '',
       });
       fetchAccounts(); // Refresh the accounts list
-    } catch (err) {
-      console.error(t('api.errors.addAccount'), err);
+    } catch {
+      console.error(t('api.errors.addAccount'));
       setError('api.errors.addAccount');
     }
   };
@@ -130,8 +130,8 @@ const Accounts = () => {
         await deleteAccount(email);
         setSuccessMessage('accounts.accountDeleted');
         fetchAccounts(); // Refresh the accounts list
-      } catch (err) {
-        console.error(t('api.errors.deleteAccount'), err);
+      } catch {
+        console.error(t('api.errors.deleteAccount'));
         setError('api.errors.deleteAccount');
       }
     }
@@ -206,8 +206,8 @@ const Accounts = () => {
       );
       setSuccessMessage('accounts.passwordUpdated');
       handleClosePasswordModal(); // Close the modal
-    } catch (err) {
-      console.error(t('api.errors.updatePassword'), err);
+    } catch {
+      console.error(t('api.errors.updatePassword'));
       setError('api.errors.updatePassword');
     }
   };

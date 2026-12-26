@@ -5,8 +5,9 @@ import LanguageSwitcher from './LanguageSwitcher';
 import RBNavbar from 'react-bootstrap/Navbar'; // Import react-bootstrap Navbar
 import Nav from 'react-bootstrap/Nav'; // Import react-bootstrap Nav
 import Container from 'react-bootstrap/Container'; // Import react-bootstrap Container
+import Button from 'react-bootstrap/Button';
 
-const Navbar = () => {
+const Navbar = ({ onLogout }) => {
   const { t } = useTranslation();
 
   return (
@@ -30,6 +31,11 @@ const Navbar = () => {
             <div className="nav-item mx-2">
               <LanguageSwitcher />
             </div>
+            {onLogout && (
+              <Button variant="outline-light" size="sm" onClick={onLogout}>
+                {t('auth.signOut')}
+              </Button>
+            )}
           </Nav>
         </RBNavbar.Collapse>
       </Container>

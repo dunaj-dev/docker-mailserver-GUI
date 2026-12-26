@@ -45,8 +45,8 @@ const Aliases = () => {
       setAliases(aliasesData);
       setAccounts(accountsData);
       setError(null);
-    } catch (err) {
-      console.error(t('api.errors.fetchAliases'), err);
+    } catch {
+      console.error(t('api.errors.fetchAliases'));
       setError('api.errors.fetchAliases');
     } finally {
       setLoading(false);
@@ -105,8 +105,8 @@ const Aliases = () => {
         destination: '',
       });
       fetchData(); // Refresh the aliases list
-    } catch (err) {
-      console.error(t('api.errors.addAlias'), err);
+    } catch {
+      console.error(t('api.errors.addAlias'));
       setError('api.errors.addAlias');
     }
   };
@@ -117,8 +117,8 @@ const Aliases = () => {
         await deleteAlias(source, destination);
         setSuccessMessage('aliases.aliasDeleted');
         fetchData(); // Refresh the aliases list
-      } catch (err) {
-        console.error(t('api.errors.deleteAlias'), err);
+      } catch {
+        console.error(t('api.errors.deleteAlias'));
         setError('api.errors.deleteAlias');
       }
     }

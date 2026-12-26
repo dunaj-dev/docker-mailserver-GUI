@@ -29,8 +29,8 @@ const Dashboard = () => {
         setAccountsCount(accountsResponse.length);
         setAliasesCount(aliasesResponse.length);
         setError(null);
-      } catch (err) {
-        console.error(t('api.errors.fetchServerStatus'), err);
+      } catch {
+        console.error(t('api.errors.fetchServerStatus'));
         setError('api.errors.fetchServerStatus');
       } finally {
         setLoading(false);
