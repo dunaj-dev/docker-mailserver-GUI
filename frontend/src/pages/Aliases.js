@@ -1,20 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  getAliases,
-  addAlias,
-  deleteAlias,
-  getAccounts,
-} from '../services/api';
-import {
-  AlertMessage,
-  Button,
-  Card,
-  DataTable,
-  FormField,
-  LoadingSpinner,
-  SelectField,
-} from '../components';
+import { addAlias, deleteAlias, getAccounts, getAliases } from '../services/api';
+import { AlertMessage, Button, Card, DataTable, FormField, SelectField } from '../components';
 import Row from 'react-bootstrap/Row'; // Import Row
 import Col from 'react-bootstrap/Col'; // Import Col
 

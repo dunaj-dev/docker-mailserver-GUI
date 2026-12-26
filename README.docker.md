@@ -1,6 +1,7 @@
 # Docker Mailserver GUI - Detailed Docker Setup
 
-This document provides detailed instructions for deploying and managing the [Docker Mailserver](https://github.com/docker-mailserver/docker-mailserver) GUI using Docker.
+This document provides detailed instructions for deploying and managing
+the [Docker Mailserver](https://github.com/docker-mailserver/docker-mailserver) GUI using Docker.
 
 ## Prerequisites
 
@@ -21,7 +22,8 @@ Both deployment options use the same environment variables:
 - `PORT`: Internal port for the Node.js server (defaults to 3001)
 - `NODE_ENV`: Node.js environment (defaults to production)
 
-The DKIM domain workflow supports DMS v16–v18.1.0 record layouts. Review upstream release notes before upgrading DMS, especially when moving from v16 or changing from OpenDKIM to Rspamd.
+The DKIM domain workflow supports DMS v16–v18.1.0 record layouts. Review upstream release notes before upgrading DMS,
+especially when moving from v16 or changing from OpenDKIM to Rspamd.
 
 ### Deployment Options
 
@@ -30,7 +32,8 @@ You can deploy Docker Mailserver GUI in two ways:
 1. **Option 1: Using pre-built Docker Hub image** - Easiest method, no build required
 2. **Option 2: Building locally with Docker Compose** - For customization or development
 
-Each option is detailed in the sections below. The Domains page creates or displays DKIM keys and gives a DNS checklist; it does not edit DNS or add accounts/aliases for a domain.
+Each option is detailed in the sections below. The Domains page creates or displays DKIM keys and gives a DNS checklist;
+it does not edit DNS or add accounts/aliases for a domain.
 
 ## Project Structure
 
@@ -48,7 +51,8 @@ docker-mailserver-GUI/
 
 ## Option 1: Using Docker Hub Image
 
-The application is available as a pre-built Docker image on Docker Hub. Create a `.env` file from `.env.example` first and replace the sample password:
+The application is available as a pre-built Docker image on Docker Hub. Create a `.env` file from `.env.example` first
+and replace the sample password:
 
 ```bash
 docker run -d \
@@ -60,6 +64,7 @@ docker run -d \
 ```
 
 Where:
+
 - `mailserver` is the name of your docker-mailserver container
 - Set `ADMIN_USER` and `ADMIN_PASS` to unique administrator credentials
 - Port 80 is mapped to your host
@@ -77,13 +82,15 @@ Before building the application, adjust the `docker-compose.yml` file to match y
 2. Copy `.env.example` to `.env` and set `DOCKER_CONTAINER`, `ADMIN_USER`, and a strong unique `ADMIN_PASS`
 
 Example `.env` file:
+
 ```
 DOCKER_CONTAINER=mail-server
 ADMIN_USER=your-admin-user
 ADMIN_PASS=replace-with-a-long-random-password
 ```
 
-That's it! Since we're using Docker API via the socket, no network configuration is needed. The application will communicate with docker-mailserver through the Docker daemon on the host.
+That's it! Since we're using Docker API via the socket, no network configuration is needed. The application will
+communicate with docker-mailserver through the Docker daemon on the host.
 
 ### Building and Running
 
@@ -94,6 +101,7 @@ docker compose up -d
 ```
 
 This will:
+
 1. Build the Docker image that includes both frontend and backend
 2. Start the container in detached mode
 3. Map port 80 for the web interface
@@ -135,22 +143,27 @@ docker compose up -d
 ## How It Works
 
 The Docker setup uses a multi-stage build process:
+
 1. First stage builds the React frontend
 2. Second stage prepares the Node.js backend
 3. Final stage combines both into a single image with Nginx and Docker client
 
 When the container starts:
+
 1. The backend Node.js server runs on port 3001 inside the container
 2. Nginx serves the frontend static files
 3. Nginx proxies API requests (/api/*) to the Node.js backend
 4. The backend communicates with your docker-mailserver container via Docker API
 
 The application uses Docker API directly (via the dockerode library) to:
+
 1. Execute commands in the docker-mailserver container
 2. Check the container status and resource usage
 3. All operations are performed through the Docker socket (/var/run/docker.sock)
 
-Unlike a traditional approach where containers need to be on the same network to communicate, using the Docker API through the socket means:
+Unlike a traditional approach where containers need to be on the same network to communicate, using the Docker API
+through the socket means:
+
 1. The application talks to the Docker daemon on the host
 2. The Docker daemon then communicates with the docker-mailserver container
 3. No direct network connection between containers is needed
@@ -179,7 +192,8 @@ Unlike a traditional approach where containers need to be on the same network to
 
 ## Security Considerations
 
-- The GUI uses HTTP Basic authentication configured by `ADMIN_USER` and `ADMIN_PASS`; use HTTPS and restrict network access because the Docker socket grants powerful control over the host.
+- The GUI uses HTTP Basic authentication configured by `ADMIN_USER` and `ADMIN_PASS`; use HTTPS and restrict network
+  access because the Docker socket grants powerful control over the host.
 - Mounting the Docker socket with `:ro` does not make Docker API operations read-only.
 - Terminate HTTPS at a trusted reverse proxy before exposing the service.
 

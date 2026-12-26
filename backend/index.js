@@ -39,7 +39,7 @@ const allowedOrigins = new Set(
   (process.env.CORS_ORIGINS || '')
     .split(',')
     .map((origin) => origin.trim())
-    .filter(Boolean)
+    .filter(Boolean),
 );
 
 function isSafeString(value, maxLength) {
@@ -70,31 +70,31 @@ function requireAuthentication(req, res, next) {
 
   const authorization = req.get('authorization') || '';
   const basicCredentials = authorization.match(
-    /^Basic ([A-Za-z0-9+/]+={0,2})$/i
+    /^Basic ([A-Za-z0-9+/]+={0,2})$/i,
   );
   if (basicCredentials) {
     const encodedCredentials = basicCredentials[1];
     const decodedCredentials = Buffer.from(encodedCredentials, 'base64').toString(
-      'utf8'
+      'utf8',
     );
     const separator = decodedCredentials.indexOf(':');
 
     if (
       separator > 0 &&
       Buffer.from(decodedCredentials, 'utf8').toString('base64') ===
-        encodedCredentials
+      encodedCredentials
     ) {
       const username = decodedCredentials.slice(0, separator);
       const password = decodedCredentials.slice(separator + 1);
       const usernameMatches = matchesCredential(
         username,
         adminUserDigest,
-        ADMIN_USER
+        ADMIN_USER,
       );
       const passwordMatches = matchesCredential(
         password,
         adminPassDigest,
-        ADMIN_PASS
+        ADMIN_PASS,
       );
 
       if (usernameMatches && passwordMatches) {
@@ -105,7 +105,7 @@ function requireAuthentication(req, res, next) {
 
   res.set(
     'WWW-Authenticate',
-    'Basic realm="Docker Mailserver GUI", charset="UTF-8"'
+    'Basic realm="Docker Mailserver GUI", charset="UTF-8"',
   );
   return res.status(401).json({ error: 'Authentication required' });
 }
@@ -125,7 +125,7 @@ app.use(
     origin: (origin, callback) => {
       callback(null, !origin || allowedOrigins.has(origin));
     },
-  })
+  }),
 );
 app.use(requireAuthentication);
 app.use(express.json({ limit: '16kb' }));

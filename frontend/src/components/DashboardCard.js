@@ -15,15 +15,15 @@ import RBBadge from 'react-bootstrap/Badge'; // Import react-bootstrap Badge
  * @param {string} props.className Additional CSS classes
  */
 const DashboardCard = ({
-  title,
-  icon,
-  value,
-  iconColor = 'primary',
-  badgeColor,
-  badgeText,
-  className = '',
-  ...rest
-}) => {
+                         title,
+                         icon,
+                         value,
+                         iconColor = 'primary',
+                         badgeColor,
+                         badgeText,
+                         className = '',
+                         ...rest
+                       }) => {
   const { t } = useTranslation();
 
   return (

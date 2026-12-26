@@ -17,18 +17,18 @@ import Form from 'react-bootstrap/Form'; // Import react-bootstrap Form componen
  * @param {boolean} [props.required] Whether the field is required
  */
 const SelectField = ({
-  id,
-  name,
-  label,
-  value,
-  onChange,
-  options = [],
-  placeholder,
-  error,
-  helpText,
-  required = false,
-  ...rest // Pass any other props down to Form.Select
-}) => {
+                       id,
+                       name,
+                       label,
+                       value,
+                       onChange,
+                       options = [],
+                       placeholder,
+                       error,
+                       helpText,
+                       required = false,
+                       ...rest // Pass any other props down to Form.Select
+                     }) => {
   const { t } = useTranslation();
 
   return (

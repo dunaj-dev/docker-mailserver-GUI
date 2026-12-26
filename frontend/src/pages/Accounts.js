@@ -1,20 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  getAccounts,
-  addAccount,
-  deleteAccount,
-  updateAccountPassword,
-} from '../services/api';
-import {
-  AlertMessage,
-  Button,
-  Card,
-  DataTable,
-  FormField,
-  LoadingSpinner,
-} from '../components';
-import { useRef } from 'react';
+import { addAccount, deleteAccount, getAccounts, updateAccountPassword } from '../services/api';
+import { AlertMessage, Button, Card, DataTable, FormField } from '../components';
 import Row from 'react-bootstrap/Row'; // Import Row
 import Col from 'react-bootstrap/Col'; // Import Col
 import Modal from 'react-bootstrap/Modal'; // Import Modal
@@ -202,7 +189,7 @@ const Accounts = () => {
     try {
       await updateAccountPassword(
         selectedAccount.email,
-        passwordFormData.newPassword
+        passwordFormData.newPassword,
       );
       setSuccessMessage('accounts.passwordUpdated');
       handleClosePasswordModal(); // Close the modal

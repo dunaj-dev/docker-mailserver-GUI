@@ -1,6 +1,7 @@
 # Docker Mailserver GUI
 
-A graphical user interface for managing [Docker Mailserver](https://github.com/docker-mailserver/docker-mailserver). The application manages email accounts and aliases, provides DKIM domain onboarding, and monitors server status.
+A graphical user interface for managing [Docker Mailserver](https://github.com/docker-mailserver/docker-mailserver). The
+application manages email accounts and aliases, provides DKIM domain onboarding, and monitors server status.
 
 [![Docker Pulls](https://img.shields.io/docker/pulls/dunajdev/docker-mailserver-gui)](https://hub.docker.com/r/dunajdev/docker-mailserver-gui)
 
@@ -27,7 +28,8 @@ docker run -d \
 
 The application will be available at http://localhost
 
-The Domains page generates a DKIM key and displays its public DNS record. DNS changes and mail-account/domain registration remain manual. The DKIM record reader supports DMS v16–v18.1.0 layouts.
+The Domains page generates a DKIM key and displays its public DNS record. DNS changes and mail-account/domain
+registration remain manual. The DKIM record reader supports DMS v16–v18.1.0 layouts.
 
 ## Configuration
 
@@ -46,16 +48,20 @@ The Domains page generates a DKIM key and displays its public DNS record. DNS ch
 
 ## Security Considerations
 
-The web UI uses HTTP Basic authentication configured by `ADMIN_USER` and `ADMIN_PASS`. Use HTTPS because Basic credentials are encoded, not encrypted, and restrict network access; a read-only socket mount does not restrict Docker API operations to read-only.
+The web UI uses HTTP Basic authentication configured by `ADMIN_USER` and `ADMIN_PASS`. Use HTTPS because Basic
+credentials are encoded, not encrypted, and restrict network access; a read-only socket mount does not restrict Docker
+API operations to read-only.
 
 ## How It Works
 
 The Docker image includes:
+
 - React frontend served by Nginx
 - Node.js backend API
 - Docker client for communicating with docker-mailserver
 
 When the container starts:
+
 1. The backend Node.js server runs on port 3001 inside the container
 2. Nginx serves the frontend static files
 3. Nginx proxies API requests (/api/*) to the Node.js backend
@@ -77,7 +83,8 @@ When the container starts:
 
 ## Security Considerations
 
-- The container has access to the Docker socket, which is a security risk. Make sure to restrict access to the container.
+- The container has access to the Docker socket, which is a security risk. Make sure to restrict access to the
+  container.
 - Terminate HTTPS at a trusted reverse proxy before exposing the service.
 
 ## License

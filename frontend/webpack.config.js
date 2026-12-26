@@ -37,8 +37,8 @@ module.exports = {
     new webpack.DefinePlugin({
       'process.env': JSON.stringify({
         NODE_ENV: process.env.NODE_ENV || 'development',
-        REACT_APP_API_URL: process.env.REACT_APP_API_URL || '/api'
-      })
+        REACT_APP_API_URL: process.env.REACT_APP_API_URL || '/api',
+      }),
     }),
   ],
   devServer: {

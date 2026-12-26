@@ -6,7 +6,7 @@ process.env.ADMIN_USER = 'test-admin';
 process.env.ADMIN_PASS = 'test-password';
 const app = require('../index');
 const authorization = `Basic ${Buffer.from(
-  `${process.env.ADMIN_USER}:${process.env.ADMIN_PASS}`
+  `${process.env.ADMIN_USER}:${process.env.ADMIN_PASS}`,
 ).toString('base64')}`;
 
 let server;
@@ -54,7 +54,7 @@ test('CORS permits only configured browser origins', async () => {
 
   assert.equal(
     allowedResponse.headers.get('access-control-allow-origin'),
-    'http://localhost:3000'
+    'http://localhost:3000',
   );
   assert.equal(deniedResponse.headers.get('access-control-allow-origin'), null);
 });
@@ -64,7 +64,7 @@ test('API requires valid configured administrator credentials', async () => {
   const invalidCredentialsResponse = await fetch(`${baseUrl}/api/auth`, {
     headers: {
       Authorization: `Basic ${Buffer.from('test-admin:wrong-password').toString(
-        'base64'
+        'base64',
       )}`,
     },
   });
@@ -75,7 +75,7 @@ test('API requires valid configured administrator credentials', async () => {
   assert.equal(unauthenticatedResponse.status, 401);
   assert.equal(
     unauthenticatedResponse.headers.get('www-authenticate'),
-    'Basic realm="Docker Mailserver GUI", charset="UTF-8"'
+    'Basic realm="Docker Mailserver GUI", charset="UTF-8"',
   );
   assert.equal(invalidCredentialsResponse.status, 401);
   assert.equal(authenticatedResponse.status, 200);
@@ -95,7 +95,7 @@ test(
     });
 
     assert.equal(response.status, 400);
-  }
+  },
 );
 
 test('JSON request bodies larger than the configured limit are rejected', async () => {

@@ -16,17 +16,17 @@ import RBButton from 'react-bootstrap/Button'; // Import react-bootstrap Button
  * @param {React.ReactNode} props.children Children elements
  */
 const Button = ({
-  type = 'button',
-  variant = 'primary',
-  onClick,
-  text,
-  icon,
-  size,
-  disabled = false,
-  className = '',
-  children,
-  ...rest // Pass any other props down
-}) => {
+                  type = 'button',
+                  variant = 'primary',
+                  onClick,
+                  text,
+                  icon,
+                  size,
+                  disabled = false,
+                  className = '',
+                  children,
+                  ...rest // Pass any other props down
+                }) => {
   const { t } = useTranslation();
 
   return (

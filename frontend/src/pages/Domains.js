@@ -1,13 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getDomains, onboardDomain } from '../services/api';
-import {
-  AlertMessage,
-  Button,
-  Card,
-  FormField,
-  LoadingSpinner,
-} from '../components';
+import { AlertMessage, Button, Card, FormField, LoadingSpinner } from '../components';
 
 const Domains = () => {
   const { t } = useTranslation();
@@ -46,7 +40,7 @@ const Domains = () => {
       const result = await onboardDomain(targetDomain);
       setDomain(result.domain);
       setDomains((currentDomains) =>
-        [...new Set([...currentDomains, result.domain])].sort()
+        [...new Set([...currentDomains, result.domain])].sort(),
       );
       setDkimRecord(result);
       setNotice(result.created ? 'domains.keyCreated' : 'domains.keyExists');

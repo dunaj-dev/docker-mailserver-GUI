@@ -36,7 +36,7 @@ function debugLog(message) {
 function escapeShellArg(arg) {
   // Replace single quotes with '\'' (end quote, escaped quote, start quote)
   // Then wrap the entire string in single quotes
-  return `'${arg.replace(/'/g, "'\\''")}'`;
+  return `'${arg.replace(/'/g, '\'\\\'\'')}'`;
 }
 
 /**
@@ -101,8 +101,8 @@ async function execInContainer(command) {
             reject(
               new Error(
                 stderrData.trim() ||
-                  `Container command failed with exit code ${execResult.ExitCode}`
-              )
+                `Container command failed with exit code ${execResult.ExitCode}`,
+              ),
             );
             return;
           }
@@ -191,7 +191,7 @@ async function addAccount(email, password) {
   try {
     debugLog('Adding new email account');
     await execSetup(
-      `email add ${escapeShellArg(email)} ${escapeShellArg(password)}`
+      `email add ${escapeShellArg(email)} ${escapeShellArg(password)}`,
     );
     debugLog('Account created');
     return { success: true, email };
@@ -207,7 +207,7 @@ async function updateAccountPassword(email, password) {
   try {
     debugLog('Updating account password');
     await execSetup(
-      `email update ${escapeShellArg(email)} ${escapeShellArg(password)}`
+      `email update ${escapeShellArg(email)} ${escapeShellArg(password)}`,
     );
     debugLog('Account password updated');
     return { success: true, email };
@@ -280,7 +280,7 @@ async function addAlias(source, destination) {
   try {
     debugLog('Adding new alias');
     await execSetup(
-      `alias add ${escapeShellArg(source)} ${escapeShellArg(destination)}`
+      `alias add ${escapeShellArg(source)} ${escapeShellArg(destination)}`,
     );
     debugLog('Alias created');
     return { success: true, source, destination };
@@ -296,7 +296,7 @@ async function deleteAlias(source, destination) {
   try {
     debugLog('Deleting alias');
     await execSetup(
-      `alias del ${escapeShellArg(source)} ${escapeShellArg(destination)}`
+      `alias del ${escapeShellArg(source)} ${escapeShellArg(destination)}`,
     );
     debugLog('Alias deleted');
     return { success: true, source, destination };
@@ -313,7 +313,7 @@ async function getDomains() {
       getAccounts(),
       getAliases(),
       execInContainer(
-        `for dir in /tmp/docker-mailserver/opendkim/keys /tmp/docker-mailserver/rspamd/dkim; do [ -d "$dir" ] || continue; find "$dir" -maxdepth 2 -type f -name 'mail.txt' -print; find "$dir" -maxdepth 2 -type f -name '*-mail.public.dns.txt' -print; find "$dir" -maxdepth 2 -type f -name '*mail-*.public.dns.txt' -print; done 2>/dev/null`
+        `for dir in /tmp/docker-mailserver/opendkim/keys /tmp/docker-mailserver/rspamd/dkim; do [ -d "$dir" ] || continue; find "$dir" -maxdepth 2 -type f -name 'mail.txt' -print; find "$dir" -maxdepth 2 -type f -name '*-mail.public.dns.txt' -print; find "$dir" -maxdepth 2 -type f -name '*mail-*.public.dns.txt' -print; done 2>/dev/null`,
       ),
     ]);
 
@@ -341,7 +341,7 @@ async function readDkimRecord(domain) {
   const escapedPaths = recordPaths.map(escapeShellArg).join(' ');
   const notFoundMarker = '__DKIM_RECORD_NOT_FOUND__';
   const stdout = await execInContainer(
-    `for file in ${escapedPaths}; do if [ -f "$file" ]; then cat "$file"; exit 0; fi; done; printf '%s' '${notFoundMarker}'`
+    `for file in ${escapedPaths}; do if [ -f "$file" ]; then cat "$file"; exit 0; fi; done; printf '%s' '${notFoundMarker}'`,
   );
   const record = stdout.trim();
 
@@ -362,7 +362,7 @@ async function hasDkimPrivateKey(domain) {
   const escapedPaths = keyPaths.map(escapeShellArg).join(' ');
   const existsMarker = '__DKIM_PRIVATE_KEY_EXISTS__';
   const stdout = await execInContainer(
-    `for file in ${escapedPaths}; do if [ -f "$file" ]; then printf '%s' '${existsMarker}'; exit 0; fi; done; printf '%s' '__DKIM_PRIVATE_KEY_NOT_FOUND__'`
+    `for file in ${escapedPaths}; do if [ -f "$file" ]; then printf '%s' '${existsMarker}'; exit 0; fi; done; printf '%s' '__DKIM_PRIVATE_KEY_NOT_FOUND__'`,
   );
 
   return stdout.trim() === existsMarker;
@@ -381,17 +381,17 @@ async function onboardDomain(domain) {
     if (!record) {
       if (await hasDkimPrivateKey(normalizedDomain)) {
         throw new Error(
-          'An existing DKIM private key was found, but its DNS record layout is not recognized. Refusing to replace the key.'
+          'An existing DKIM private key was found, but its DNS record layout is not recognized. Refusing to replace the key.',
         );
       }
 
       await execSetup(
-        `config dkim domain ${escapeShellArg(normalizedDomain)}`
+        `config dkim domain ${escapeShellArg(normalizedDomain)}`,
       );
       record = await readDkimRecord(normalizedDomain);
       if (!record) {
         throw new Error(
-          'DKIM setup completed, but the public DNS record could not be found'
+          'DKIM setup completed, but the public DNS record could not be found',
         );
       }
       created = true;

@@ -1,7 +1,9 @@
 # Docker Mailserver GUI
+
 [![Docker Pulls](https://img.shields.io/docker/pulls/dunajdev/docker-mailserver-gui)](https://hub.docker.com/r/dunajdev/docker-mailserver-gui)
 
-A graphical user interface for managing [Docker Mailserver](https://github.com/docker-mailserver/docker-mailserver). The application manages email accounts and aliases, provides DKIM domain onboarding, and monitors server status.
+A graphical user interface for managing [Docker Mailserver](https://github.com/docker-mailserver/docker-mailserver). The
+application manages email accounts and aliases, provides DKIM domain onboarding, and monitors server status.
 
 ## Features
 
@@ -42,7 +44,9 @@ ADMIN_USER=admin
 ADMIN_PASS=replace-with-a-long-random-password
 ```
 
-`ADMIN_USER` and `ADMIN_PASS` are required. The backend protects every route with HTTP Basic authentication and fails closed if either value is missing. The web UI keeps the login for the current browser tab; use HTTPS, including when TLS is terminated by a reverse proxy.
+`ADMIN_USER` and `ADMIN_PASS` are required. The backend protects every route with HTTP Basic authentication and fails
+closed if either value is missing. The web UI keeps the login for the current browser tab; use HTTPS, including when TLS
+is terminated by a reverse proxy.
 
 ### Frontend
 
@@ -71,7 +75,8 @@ After running both parts, the application will be available at http://localhost:
 
 ## Configuration
 
-Set `DOCKER_CONTAINER` to the name of the running Docker Mailserver container before starting the backend. The Settings page explains this deployment-time configuration; it is not editable from the web UI.
+Set `DOCKER_CONTAINER` to the name of the running Docker Mailserver container before starting the backend. The Settings
+page explains this deployment-time configuration; it is not editable from the web UI.
 
 ## Language Support
 
@@ -86,6 +91,19 @@ Languages can be switched using the language selector in the top navigation bar.
 ## Docker Deployment
 
 There are two ways to deploy using Docker:
+
+### Testing the GHCR image
+
+Run the **Publish image to GHCR** workflow from the GitHub Actions tab using **Run workflow**. Manual runs publish a
+`manual` tag, so you can test the result with:
+
+```bash
+docker pull ghcr.io/dunaj-dev/docker-mailserver-gui:manual
+```
+
+The workflow also publishes on pushes to `master` and version tags; `latest` tracks the default branch. GHCR packages
+may be private by default, in which case authenticate with GitHub Packages or change the package visibility in GitHub
+settings before pulling.
 
 ### Option 1: Using the pre-built image from Docker Hub (Recommended)
 
@@ -122,34 +140,46 @@ The application will be available at http://localhost
 
 ## Domain onboarding and DMS upgrades
 
-The Domains page creates a DKIM key with DMS's `setup config dkim domain` command and displays the public DNS TXT data. It does not create DNS records or register domains for mail delivery: configure accounts/aliases (or LDAP) and MX, SPF, DKIM, and DMARC records separately. Existing keys are shown rather than rotated.
+The Domains page creates a DKIM key with DMS's `setup config dkim domain` command and displays the public DNS TXT data.
+It does not create DNS records or register domains for mail delivery: configure accounts/aliases (or LDAP) and MX, SPF,
+DKIM, and DMARC records separately. Existing keys are shown rather than rotated.
 
-The DKIM record reader supports the OpenDKIM and Rspamd layouts used by DMS v16 through v18.1.0. DMS v16 changed the base system to Debian 13 and Dovecot 2.4; v18 made Rspamd the default. Review the [upstream upgrade notes](https://github.com/docker-mailserver/docker-mailserver/releases) before upgrading, especially if you use custom config or legacy OpenDKIM keys. The GUI does not migrate keys or change DMS's anti-spam configuration.
+The DKIM record reader supports the OpenDKIM and Rspamd layouts used by DMS v16 through v18.1.0. DMS v16 changed the
+base system to Debian 13 and Dovecot 2.4; v18 made Rspamd the default. Review
+the [upstream upgrade notes](https://github.com/docker-mailserver/docker-mailserver/releases) before upgrading,
+especially if you use custom config or legacy OpenDKIM keys. The GUI does not migrate keys or change DMS's anti-spam
+configuration.
 
 ## Security
 
-The UI uses HTTP Basic authentication configured with `ADMIN_USER` and `ADMIN_PASS`. Use HTTPS because Basic credentials are encoded, not encrypted, and restrict access to the UI and Docker socket. Mounting the Docker socket as read-only does not restrict Docker API operations to read-only access.
+The UI uses HTTP Basic authentication configured with `ADMIN_USER` and `ADMIN_PASS`. Use HTTPS because Basic credentials
+are encoded, not encrypted, and restrict access to the UI and Docker socket. Mounting the Docker socket as read-only
+does not restrict Docker API operations to read-only access.
 
 ### Docker Features
 
 - Single container with both frontend and backend
-- Nginx serves the React frontend and proxies API requests 
+- Nginx serves the React frontend and proxies API requests
 - Communication with docker-mailserver via Docker API
 - No need for shared networks between containers
 - Only the Docker socket needs to be mounted
 - Minimal configuration (just set the container name)
 
 For detailed Docker setup instructions, please refer to:
+
 - [README.docker.md](README.docker.md) - Detailed Docker setup guide
 - [README.dockerhub.md](README.dockerhub.md) - Docker Hub specific information
 
 ## Code Formatting
 
-This project uses [Prettier](https://prettier.io/) for consistent code formatting. Configuration is defined in the root `.prettierrc.json` file.
+This project uses [Prettier](https://prettier.io/) for consistent code formatting. Configuration is defined in the root
+`.prettierrc.json` file.
 
 ### Automatic Formatting
 
-Formatting is automatically applied to staged files before each commit using [Husky](https://typicode.github.io/husky/) and [lint-staged](https://github.com/okonet/lint-staged). This ensures that all committed code adheres to the defined style guide.
+Formatting is automatically applied to staged files before each commit using [Husky](https://typicode.github.io/husky/)
+and [lint-staged](https://github.com/okonet/lint-staged). This ensures that all committed code adheres to the defined
+style guide.
 
 ### Manual Formatting
 

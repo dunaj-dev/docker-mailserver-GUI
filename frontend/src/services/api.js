@@ -31,7 +31,7 @@ export const hasSavedCredentials = () =>
 export const authenticate = async (username, password) => {
   const credentials = new TextEncoder().encode(`${username}:${password}`);
   const binaryCredentials = Array.from(credentials, (byte) =>
-    String.fromCharCode(byte)
+    String.fromCharCode(byte),
   ).join('');
   const encodedCredentials = window.btoa(binaryCredentials);
   const authorization = `Basic ${encodedCredentials}`;
@@ -96,7 +96,7 @@ export const updateAccountPassword = async (email, password) => {
   try {
     const response = await api.put(
       `/accounts/${encodeURIComponent(email)}/password`,
-      { password }
+      { password },
     );
     return response.data;
   } catch (error) {
@@ -129,7 +129,7 @@ export const addAlias = async (source, destination) => {
 export const deleteAlias = async (source, destination) => {
   try {
     const response = await api.delete(
-      `/aliases/${encodeURIComponent(source)}/${encodeURIComponent(destination)}`
+      `/aliases/${encodeURIComponent(source)}/${encodeURIComponent(destination)}`,
     );
     return response.data;
   } catch (error) {

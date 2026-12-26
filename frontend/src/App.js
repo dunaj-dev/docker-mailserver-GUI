@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Route, Routes } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Login from './components/Login';
 import Sidebar from './components/Sidebar';
@@ -12,12 +12,7 @@ import Container from 'react-bootstrap/Container'; // Import Container
 import Row from 'react-bootstrap/Row'; // Import Row
 import Col from 'react-bootstrap/Col'; // Import Col
 import { useTranslation } from 'react-i18next';
-import {
-  authenticate,
-  clearAuthentication,
-  hasSavedCredentials,
-  verifyAuthentication,
-} from './services/api';
+import { authenticate, clearAuthentication, hasSavedCredentials, verifyAuthentication } from './services/api';
 
 function App() {
   const { t } = useTranslation();

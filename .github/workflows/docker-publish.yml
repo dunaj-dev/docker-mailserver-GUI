@@ -55,7 +55,7 @@ jobs:
           cd backend
           npm ci
           npm run format:check
-        
+
       - name: Install frontend dependencies and check formatting
         if: steps.check_changes.outputs.any_changed == 'true'
         run: |

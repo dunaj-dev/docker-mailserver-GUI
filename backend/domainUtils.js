@@ -53,12 +53,12 @@ function getDomainFromDkimPath(filePath) {
 
   if (fileName.endsWith(currentLayoutSuffix)) {
     return normalizeDomain(
-      fileName.slice(0, -currentLayoutSuffix.length)
+      fileName.slice(0, -currentLayoutSuffix.length),
     );
   }
 
   const legacyRspamdMatch = fileName.match(
-    /^(?:[a-z\d]+-\d+-)?mail-(.+)\.public\.dns\.txt$/i
+    /^(?:[a-z\d]+-\d+-)?mail-(.+)\.public\.dns\.txt$/i,
   );
 
   return legacyRspamdMatch ? normalizeDomain(legacyRspamdMatch[1]) : null;
