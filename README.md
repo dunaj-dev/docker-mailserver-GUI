@@ -92,24 +92,21 @@ Languages can be switched using the language selector in the top navigation bar.
 
 There are two ways to deploy using Docker:
 
-### Testing the GHCR image
+### Testing the private registry image
 
-Run the **Publish image to GHCR** workflow from the GitHub Actions tab using **Run workflow**. Manual runs publish a
-`manual` tag, so you can test the result with:
+Add `REGISTRY_USER` and `REGISTRY_PASS` as Actions secrets, then run the **Publish image to private registry** workflow
+from the GitHub Actions tab using **Run workflow**. Manual runs publish a `manual` tag. Authenticate to the registry and
+pull the image with:
 
 ```bash
-docker pull ghcr.io/lexfuturorum/docker-mailserver-gui:manual
+docker login registry.lfdev.eu
+docker pull registry.lfdev.eu/docker-mailserver-gui:manual
 ```
 
-The image name uses the owner and repository where the workflow runs, lowercased, so this fork publishes to
-`ghcr.io/lexfuturorum/docker-mailserver-gui`. The workflow also publishes on pushes to `master` and version tags;
-`latest` tracks the default branch. GHCR packages may be private by default, in which case authenticate with GitHub
-Packages or change the package visibility in GitHub settings before pulling. If publishing fails with
-`permission_denied: read_package`, open the package's **Settings** → **Manage Actions access** and grant this repository
-**Write** access; the workflow already requests the `packages: write` token permission. If the package does not exist or
-the repository token still cannot access it, check that the package is linked to this repository and that its Actions
-access grants this repository **Write** permission. The workflow logs in with the repository's `GITHUB_TOKEN`; no
-additional registry token secrets are used.
+The workflow also publishes on pushes to `master` and version tags; `latest` tracks the default branch. The registry
+must
+be reachable by GitHub-hosted runners over HTTPS, and the credentials must have permission to push to
+`registry.lfdev.eu/docker-mailserver-gui`.
 
 ### Option 1: Using the pre-built image from Docker Hub (Recommended)
 
