@@ -106,7 +106,10 @@ The image name uses the owner and repository where the workflow runs, lowercased
 `latest` tracks the default branch. GHCR packages may be private by default, in which case authenticate with GitHub
 Packages or change the package visibility in GitHub settings before pulling. If publishing fails with
 `permission_denied: read_package`, open the package's **Settings** → **Manage Actions access** and grant this repository
-**Write** access; the workflow already requests the `packages: write` token permission.
+**Write** access; the workflow already requests the `packages: write` token permission. If the package does not exist or
+the repository token still cannot access it, check that the package is linked to this repository and that its Actions
+access grants this repository **Write** permission. The workflow logs in with the repository's `GITHUB_TOKEN`; no
+additional registry token secrets are used.
 
 ### Option 1: Using the pre-built image from Docker Hub (Recommended)
 
